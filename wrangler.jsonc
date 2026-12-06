@@ -11,7 +11,7 @@
   "kv_namespaces": [
     {
       "binding": "CATALOG_KV",
-      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+      "id": "0fdad42308714c0ca021f9e1b671ab9a"
     }
   ],
   "observability": {
