@@ -1,5 +1,5 @@
-const SHELL_CACHE = "bhaskar-agro-shell-v2";
-const DATA_CACHE = "bhaskar-agro-data-v2";
+const SHELL_CACHE = "bhaskar-agro-shell-v3";
+const DATA_CACHE = "bhaskar-agro-data-v3";
 
 const SHELL_ASSETS = [
   "/",
