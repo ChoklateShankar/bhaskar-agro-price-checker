@@ -1213,6 +1213,7 @@
         </div>
         <div class="header-actions">
           <span id="sync-status-pill" class="sync-pill">Ready</span>
+          <button id="refresh-sheet-btn" class="manage-btn" type="button">Sync Sheet</button>
           <button id="open-manage-btn" class="manage-btn" type="button">Manage Prices</button>
         </div>
       </div>
@@ -1806,6 +1807,8 @@
               renderEstimate();
               if (result.fromOfflineCache || !navigator.onLine) {
                 setSyncPill("offline", "Offline (cached)");
+              } else if (result.data.source === "google_sheet") {
+                setSyncPill("synced", "Sheet Live");
               } else {
                 setSyncPill("synced", "Synced");
               }
@@ -1816,6 +1819,14 @@
           .catch(function () {
             setSyncPill("offline", "Offline (cached)");
           });
+      }
+
+      var refreshSheetBtn = document.getElementById("refresh-sheet-btn");
+      if (refreshSheetBtn) {
+        refreshSheetBtn.addEventListener("click", function () {
+          setSyncPill("syncing", "Syncing...");
+          syncCatalogFromServer();
+        });
       }
 
       window.addEventListener("online", syncCatalogFromServer);
