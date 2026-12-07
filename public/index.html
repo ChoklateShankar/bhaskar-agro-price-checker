@@ -1829,26 +1829,6 @@
         });
       }
 
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden && isHttp && navigator.onLine) {
-          syncCatalogFromServer();
-        }
-      });
-
-      window.addEventListener("focus", function () {
-        if (isHttp && navigator.onLine) {
-          syncCatalogFromServer();
-        }
-      });
-
-      if (isHttp) {
-        setInterval(function () {
-          if (!document.hidden && navigator.onLine) {
-            syncCatalogFromServer();
-          }
-        }, 15000);
-      }
-
       window.addEventListener("online", syncCatalogFromServer);
       window.addEventListener("offline", function () {
         if (isHttp) setSyncPill("offline", "Offline (cached)");
